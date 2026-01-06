@@ -1,0 +1,423 @@
+﻿
+
+@{
+    #region Casual Leave Modal
+}
+
+<div class="modal fade" id="casualLeaveModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLarge" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header header">
+                <h4 class="modal-title" id="exampleModalLarge2">
+                    <span id="casualLeaveModalName"></span> Casual Leave
+                </h4>
+                <button type="button" id="casualLeaveModalCls" class="close" data-dismiss="modal" aria-label="Close" style="background: white; border: none; font-size: 25px;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <hr />
+
+            <div class="modal-body" style="margin-top:-30px;">
+                <h5 style="font-weight: 600">Employee Info:</h5>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Employee ID:</label>
+                        <span style="font-weight: 800" id="empID"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Employee Name:</label>
+                        <span style="font-weight: 800" id="empName"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Department:</label>
+                        <span style="font-weight: 800" id="dept"></span>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Designation:</label>
+                        <span style="font-weight: 800" id="design"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Reporting Manager:</label>
+                        <span style="font-weight: 800" id="reportingManger"></span>
+                    </div>
+                </div>
+
+                <hr />
+
+                <h5 style="font-weight: 600">Request Info:</h5>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Request Date:</label>
+                        <span style="font-weight: 800" id="reqDate"></span>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label>Leave Type:</label>
+                        <span style="font-weight: 800" id="leavetype"></span>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-sm-4 d-flex align-items-center">
+                        <label class="mb-0 me-2" for="fromDate">From Date:</label>
+                        <input type="date" class="form-control" id="fromDate" style="max-width: 200px;" />
+                    </div>
+
+                    <div class="col-sm-4 d-flex align-items-center">
+                        <label class="mb-0 me-2" for="fromDate">To Date:</label>
+                        <input type="date" class="form-control" id="toDate" style="max-width: 200px;" />
+                    </div>
+
+                    <div class="col-sm-4 d-flex align-items-center">
+                        <label>Total Days:</label>
+                        <span style="font-weight: 800" id="totalDays">  </span>
+                    </div>
+
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-sm-6 position-relative">
+                        <label for="reason">Reason:</label>
+                        <textarea class="form-control" id="reason" maxlength="250" rows="4" style="max-width:500px; padding-bottom:30px;"></textarea>
+                        <small id="charCounter" class="position-absolute text-muted" style="bottom:50px; right:-15px; font-size:12px;">0 / 250</small>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <div class="modal-footer">
+                <button type="button" id="btnCasualLeaveClose" class="btn btn-danger btn-pill" data-dismiss="modal" style="margin-right: 10px;">Close</button>
+                <button type="button" id="btnCasualLeaveSave" title="Save" class="btn btn-primary btn-pill">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@{
+    #endregion Casual Leave Modal
+}
+
+@{
+    #region Sick Leave Modal
+}
+
+<div class="modal fade" id="sickLeaveModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLarge" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header header">
+                <h4 class="modal-title" id="exampleModalLarge2">
+                    <span id="sickLeaveModalName"></span> Sick Leave
+                </h4>
+                <button type="button" id="sickLeaveModalCls" class="close" data-dismiss="modal" aria-label="Close" style="background: white; border: none; font-size: 25px;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <hr />
+
+            <div class="modal-body" style="margin-top:-30px;">
+                <h5 style="font-weight: 600">Employee Info:</h5>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Employee ID:</label>
+                        <span style="font-weight: 800" id="empIDSick"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Employee Name:</label>
+                        <span style="font-weight: 800" id="empNameSick"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Department:</label>
+                        <span style="font-weight: 800" id="deptSick"></span>
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Designation:</label>
+                        <span style="font-weight: 800" id="designSick"></span>
+                    </div>
+                    <div class="col-sm-4">
+                        <label>Reporting Manager:</label>
+                        <span style="font-weight: 800" id="reportingMangerSick"></span>
+                    </div>
+                </div>
+
+                <hr />
+
+                <h5 style="font-weight: 600">Request Info:</h5>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label>Request Date:</label>
+                        <span style="font-weight: 800" id="reqDateSick"></span>
+                    </div>
+
+                    <div class="col-sm-4">
+                        <label>Leave Type:</label>
+                        <span style="font-weight: 800" id="leavetypeSick"></span>
+                    </div>
+                </div>
+                <br />
+
+                <div class="row">
+                    <div class="col-sm-4 d-flex align-items-center">
+                        <label class="mb-0 me-2" for="fromDate">From Date:</label>
+                        <input type="date" class="form-control" id="fromDateSick" style="max-width: 200px;" />
+                    </div>
+
+                    <div class="col-sm-4 d-flex align-items-center">
+                        <label class="mb-0 me-2" for="fromDate">To Date:</label>
+                        <input type="date" class="form-control" id="toDateSick" style="max-width: 200px;" />
+                    </div>
+
+                    <div class="col-sm-4 d-flex align-items-center">
+                        <label>Total Days:</label>
+                        <span style="font-weight: 800" id="totalDaysSick">  </span>
+                    </div>
+
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-sm-6 position-relative">
+                        <label for="reason">Reason:</label>
+                        <textarea class="form-control" id="reasonSick" maxlength="250" rows="4" style="max-width:500px; padding-bottom:30px;"></textarea>
+                        <small id="charCounterSick" class="position-absolute text-muted" style="bottom:50px; right:-15px; font-size:12px;">0 / 250</small>
+                    </div>
+
+                    <div class="col-sm-6 position-relative">
+                        <label for="sickFile">Attachment:</label>
+                        <input type="file" id="sickFile" class="form-control" style="max-width: 100%;" />
+                        
+                        <div style="display:flex; justify-content:flex-end; align-items:center; margin-top:5px;">
+                            <span id="fileNameDisplay" title="Click to download file" style="cursor:pointer; color:blue; text-decoration:underline;"></span>
+
+                            <span id="deleteFileIcon" title="Delete file" style="margin-left:8px; cursor:pointer; color:red; display: none;" > 
+                                <i class="fa fa-trash"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <hr />
+            <div class="modal-footer">
+                <button type="button" id="btnSickLeaveClose" class="btn btn-danger btn-pill" data-dismiss="modal" style="margin-right: 10px;">Close</button>
+                <button type="button" id="btnSickLeaveSave" title="Save" class="btn btn-primary btn-pill">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@{
+    #endregion Sick Leave Modal
+}
+
+@{
+    #region Insurer Modal
+}
+<div class="modal fade" id="insurerModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLarge" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header header">
+                <h4 class="modal-title" id="exampleModalLarge2"><span id="insurerModalName"></span> Insurer</h4>
+                <button type="button" id="insurerModalCls" title="Close" class="close" data-dismiss="modal" aria-label="Close" style="border-radius: 15px; background-color: white;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+            </div>
+            <hr />
+            <div class="modal-body" style="margin-top:-30px;">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label>Insurer:<span style="color: red;"> *</span></label>
+                        <input class="form-control" placeholder="Insert Insurer Name" maxlength="100" id="txtInsurer" style="max-width: 100%;" />
+                    </div>
+                </div>
+
+            </div>
+            <hr />
+            <div class="modal-footer">
+                <button type="button" id="btnInsurerClose" class="btn btn-danger btn-pill" data-dismiss="modal" style="margin-right: 10px;">Close</button>
+                <button type="button" id="btnInsurerSave" title="Save" class="btn btn-primary btn-pill">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+@{
+    #endregion Insurer Modal
+}
+
+@{
+    #region "Supplier Modal"
+
+}
+
+<div class="modal fade" id="supplierModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLarge" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header header">
+                <h4 class="modal-title" id="exampleModalLarge2"><span id="supplierModalName"></span> Supplier</h4>
+                <button type="button" id="supplierModalCls" title="Close" class="close" data-dismiss="modal" aria-label="Close" style="border-radius: 15px; background-color: white;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+            </div>
+            <hr />
+            <div class="modal-body" style="margin-top:-30px;">
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label style="font-weight: bold;">Supplier ID:<span style="color: red;"> *</span></label>
+                        <input class="form-control" placeholder="Insert Supplier ID" maxlength="25" id="txtSuppID" style="max-width: 100%;" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label style="font-weight: bold;">Supplier Name:<span style="color: red;"> *</span></label>
+                        <input class="form-control" placeholder="Insert Supplier Name" maxlength="100" id="txtSuppName" style="max-width: 100%;" />
+                    </div>
+                </div>
+                <br />
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label>Supplier Cell:</label>
+                        <input class="form-control" placeholder="Insert Supplier Cell" maxlength="50" id="txtSuppCell" style="max-width: 100%;" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label>Supplier Fax:</label>
+                        <input class="form-control" placeholder="Insert Supplier Fax" maxlength="50" id="txtSuppFax" style="max-width: 100%;" />
+                    </div>
+                </div>
+                <br />
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label>Supplier Phone:</label>
+                        <input class="form-control" placeholder="Insert Supplier Phone" maxlength="50" id="txtSuppPhone" style="max-width: 100%;" />
+                    </div>
+                    <div class="col-sm-6">
+                        <label>Supplier Email:</label>
+                        <input class="form-control" placeholder="Insert Supplier Email" maxlength="50" id="txtSuppEmail" style="max-width: 100%;" />
+                    </div>
+                </div>
+
+            </div>
+            <hr />
+            <div class="modal-footer">
+                <button type="button" id="btnSupplierClose" class="btn btn-danger btn-pill" data-dismiss="modal" style="margin-right: 10px;">Close</button>
+                <button type="button" id="btnSupplierSave" title="Save" class="btn btn-primary btn-pill">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@{
+
+    #endregion Supplier Modal
+}
+
+@{
+    #region "Chat Modal"
+}
+
+<div class="modal fade" id="chatModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg modal-chat" role="document">
+        <div class="modal-content chat-wrapper my-class">
+
+            <!-- HEADER -->
+            <div class="modal-header header" style="border-bottom: solid; border-bottom-color: darkgray; border-bottom-width: thin;">
+                <h4 class="modal-title font" style="margin-bottom: 8px;">Chat for <span id="chatModalName"></span></h4>
+                <button type="button" id="chatModalCls" class="close" data-dismiss="modal" aria-label="Close" style="border-radius: 15px; margin-bottom: 10px; background-color: white;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <!-- CHAT BODY -->
+            <div class="chat-body" id="chatBody"></div>
+
+            <div class="chat-input-area">
+                <textarea id="txtChat" class="form-control chat-input" placeholder="Type a message..." rows="1" maxlength="250"></textarea>
+                <small id="charCount" class="char-count">0 / 250</small>
+                <button type="button" id="btnChatSave" class="btn btn-primary chat-send" style="width: 40px; border-radius: 22px;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@{
+    #endregion Chat Modal
+}
+
+@{
+    #region "Chat Modal2"
+}
+
+<div class="modal fade" id="chatModal2" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg modal-chat" role="document">
+        <div class="modal-content chat-wrapper">
+
+            <!-- HEADER -->
+            <div class="modal-header header">
+                <h4 class="modal-title font">
+                    Chat
+                </h4>
+                @*<button type="button" class="close" data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>*@
+                <button type="button" id="chatModalCls2" class="close" data-dismiss="modal" aria-label="Close" style="border-radius: 15px; margin-bottom: 10px; background-color: white;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <!-- BODY -->
+            <div class="modal-body chat-container">
+
+                <!-- LEFT: CHAT LIST (35%) -->
+                <div class="chat-list-panel">
+                    <div class="chat-list-header">
+                        <h6>Chats</h6>
+                    </div>
+
+                    <div class="chat-list" id="chatList"></div>
+
+                </div>
+                <div class="chat-panel">
+                    <div class="chat-header d-flex align-items-center">
+                        <button class="btn btn-sm btn-light d-md-none me-2" onclick="backToChatList()">←</button>
+                        <h6 id="chatModal2Name" class="mb-0"></h6>
+                    </div>
+
+                    <div class="chat-body" id="chatBody2"></div>
+                    <div class="chat-input-area">
+                        <textarea id="txtChat2" class="form-control chat-input" placeholder="Type a message..." rows="1" maxlength="250"></textarea>
+                        <small id="charCount2" class="char-count">0 / 250</small>
+                        <button type="button" id="btnChat2Save" class="btn btn-primary chat-send">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+@{
+    #endregion Chat Modal
+}
