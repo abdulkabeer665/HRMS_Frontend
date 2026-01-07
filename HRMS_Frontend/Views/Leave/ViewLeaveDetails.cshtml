@@ -53,7 +53,6 @@
     <link rel="stylesheet" href="https://cdn.datatables.net/1.10.13/css/jquery.dataTables.min.css">
 
     <link href="https://cdn.materialdesignicons.com/4.4.95/css/materialdesignicons.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
 
     <!-- Core CSS -->
     <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
@@ -94,10 +93,8 @@
             <div class="col-12">
                 <div class="col-md-12 col-lg-12 col-xl-12 order-0 mb-6">
                     <div class="card h-100">
-                        <div class="card-header">
-                        </div>
                         <div class="container-fluid" style="padding-bottom: 1.625rem">
-                            <div class="card p-3 w-100">
+                            <div class="p-3 w-100" style="margin-top: 15px;">
 
                                 <div class="row align-items-center">
                                     <!-- Left Column: 70% for Details -->
@@ -136,11 +133,6 @@
                                             </tbody>
                                         </table>
                                     </div>
-
-                                    <!-- Right Column: 30% for Image -->
-                                    @*<div class="col-md-2 text-center">
-                <img src="../assets/img/avatars/7.png" alt="Profile Picture" class="img-fluid rounded" style="max-width: 150px;" />
-            </div>*@
 
                                     <div class="col-md-6 align-self-start">
                                         <h5 class="mb-1 me-2">Leave Info:</h5>
@@ -244,80 +236,29 @@
             </div>
 
             @* List of Leaves History *@
-            <!--<div class="col-12">
-            <div class="col-md-12 col-lg-12 col-xl-12 order-0 mb-6">
-                <div class="card h-100">
-                    <div class="card-header">
-                    </div>
-                    <div class="container-fluid" style="padding-bottom: 1.625rem">
-                        <div class="card p-3 w-100">
-
-                            <div class="row align-items-center">-->
-            <!-- Left Column: 70% for Details -->
-            <!--<div class="col-md-5">
-            <h5 class="mb-1 me-2">Employee Info:</h5>
-            <table class="table table-bordered mb-0">
-                <tbody>
-                    <tr>
-                        <td style="width: 35%;"><strong>Employee ID:</strong></td>
-                        <td id="empID"></td>
-                    </tr>
-                    <tr>
-                        <td style="width: 35%;"><strong>Employee Name:</strong></td>
-                        <td id="empName"></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Department:</strong></td>
-                        <td id="dept"></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Designation:</strong></td>
-                        <td id="design"></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Reporting Manager:</strong></td>
-                        <td id="reptMgr"></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Role:</strong></td>
-                        <td id="roleName"></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Date of Joining:</strong></td>
-                        <td>26-Dec-2025</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>-->
-            <!-- Right Column: 30% for Image -->
-            <!--<div class="col-md-2 text-center">
-                                        <img src="../assets/img/avatars/7.png" alt="Profile Picture" class="img-fluid rounded" style="max-width: 150px;" />
-                                    </div>
-                                    <div class="col-md-5 align-self-start">
-                                        <h5 class="mb-1 me-2">Leave Info:</h5>
-                                        <table class="table table-bordered mb-0">
+            <div class="col-12">
+                <div class="col-md-12 col-lg-12 col-xl-12 order-0 mb-6">
+                    <div class="card h-100">
+                        <div class="card-header" style="font-size: 20px; font-weight: 500">
+                            Leave History:
+                        </div>
+                        <div class="container-fluid" style="padding-bottom: 1.625rem">
+                            <div class="p-3 w-100">
+                                <div class="row align-items-center">
+                                    <div class="col-md-12">
+                                        <table id="tblLeaveHistory" class="table table-hover nowrap table-striped table-bordered" style="width:100%">
+                                            <thead>
+                                                <tr>
+                                                    <th>Ref No</th>
+                                                    <th>Request Date</th>
+                                                    <th>From Date</th>
+                                                    <th>To Date</th>
+                                                    <th>Reason</th>
+                                                    <th>Status</th>
+                                                    <th>Pending From</th>
+                                                </tr>
+                                            </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td style="width: 35%;"><strong>Ref No:</strong></td>
-                                                    <td id="refNo"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="width: 35%;"><strong>Leave From Date:</strong></td>
-                                                    <td id="fromDate"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td style="width: 35%;"><strong>Leave To Date:</strong></td>
-                                                    <td id="toDate"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>Requeset Date:</strong></td>
-                                                    <td id="reqDate"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td><strong>Reason:</strong></td>
-                                                    <td id="reason"></td>
-                                                </tr>
-
                                             </tbody>
                                         </table>
                                     </div>
@@ -327,10 +268,6 @@
                     </div>
                 </div>
             </div>
-        </div>-->
-
-            @Html.Partial("_Modals")
-
         </div>
     </div>
 

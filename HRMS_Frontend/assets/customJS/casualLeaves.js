@@ -6,7 +6,7 @@ var roleID = localStorage.getItem("roleID");
 var empID = localStorage.getItem("empID");
 var userName = localStorage.getItem("userName");
 var role = localStorage.getItem("role");
-var isDeletedValue = false;
+var menuID = localStorage.getItem("menuID");
 
 //#endregion
 
@@ -92,10 +92,10 @@ function FillGridHandler(response) {
     var btndel_ = 0;
     var btnadd_ = "btnadd";
 
-    //getMenuOptions(roleGUID, menuID, yourToken, function (rights) {
-
+    //getMenuOptions(roleID, menuID, jwtToken, function (rights) {
+    //    debugger
     //    // Bind the body after getMenuOptions completes successfully
-    //    Bindbody(response, 'tblInventory', rights["Edit"], rights["Delete"], rights["Post"]);
+    //    Bindbody(response, 'tblCasualLeaves', rights["Add"], rights["Action"], rights["Edit"], rights["Leave View"], rights["View"]);
 
     //    // Handle btnadd_ based on hasRight and btnadd_ status
     //    if (btnadd_ == "btnadd" && rights["Add"] == 1) {
@@ -115,7 +115,6 @@ function Bindbody(json, tablename, edit_rights, delete_rights) {
     $("#" + tablename + ' tbody').empty();
     for (var i = 0; i < json.length; i++) {
         var Edit_R = "";
-        var Delete_R = "";
         var View_R = "";
         if (edit_rights == 1 && (json[i]["leaveStatus"] != "Closed" && json[i]["pendingFrom"] == "Manager")) {
             Edit_R = "<button class='btn btn-primary' style='width: 35px;'><i style='font-size: 17px;' class='fa fa-edit' title='Edit' onclick='Edit(" + i + ")'></i></button>";

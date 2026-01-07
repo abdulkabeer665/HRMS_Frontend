@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "F:\\SIUT\\GitHub\\HRMS_Frontend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\assets\\customjs\\viewleavedetails.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\assets\\customjs\\viewleavedetails.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\assets\\customjs\\casualleaves.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\assets\\customjs\\casualleaves.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\views\\leave\\viewleavedetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\views\\leave\\viewleavedetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\assets\\customjs\\menus.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\assets\\customjs\\menus.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\assets\\customjs\\sickleaves.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\assets\\customjs\\sickleaves.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\assets\\customjs\\menuoptions.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\assets\\customjs\\menuoptions.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     }
   ],
   "DocumentGroupContainers": [
@@ -21,7 +21,7 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 569,
+          "DockedWidth": 487,
           "SelectedChildIndex": 2,
           "Children": [
             {
@@ -31,40 +31,40 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "sickLeaves.js",
-              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\sickLeaves.js",
-              "RelativeDocumentMoniker": "HRMS_Frontend\\assets\\customJS\\sickLeaves.js",
-              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\sickLeaves.js",
-              "RelativeToolTip": "HRMS_Frontend\\assets\\customJS\\sickLeaves.js",
-              "ViewState": "AgIAALUAAAAAAAAAAAAAALgBAAAXAAAAAAAAAA==",
+              "Title": "menuOptions.js",
+              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\menuOptions.js",
+              "RelativeDocumentMoniker": "HRMS_Frontend\\assets\\customJS\\menuOptions.js",
+              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\menuOptions.js",
+              "RelativeToolTip": "HRMS_Frontend\\assets\\customJS\\menuOptions.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-01-06T09:39:52.115Z",
+              "WhenOpened": "2026-01-07T10:34:34.345Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "viewLeaveDetails.js",
-              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\viewLeaveDetails.js",
-              "RelativeDocumentMoniker": "HRMS_Frontend\\assets\\customJS\\viewLeaveDetails.js",
-              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\viewLeaveDetails.js",
-              "RelativeToolTip": "HRMS_Frontend\\assets\\customJS\\viewLeaveDetails.js",
-              "ViewState": "AgIAAGEAAAAAAAAAAAAAAMYAAABeAAAAAAAAAA==",
+              "Title": "casualLeaves.js",
+              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\casualLeaves.js",
+              "RelativeDocumentMoniker": "HRMS_Frontend\\assets\\customJS\\casualLeaves.js",
+              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\casualLeaves.js",
+              "RelativeToolTip": "HRMS_Frontend\\assets\\customJS\\casualLeaves.js",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAFkAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-01-06T09:27:25.957Z",
+              "WhenOpened": "2026-01-07T10:33:25.492Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "ViewLeaveDetails.cshtml",
-              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Leave\\ViewLeaveDetails.cshtml",
-              "RelativeDocumentMoniker": "HRMS_Frontend\\Views\\Leave\\ViewLeaveDetails.cshtml",
-              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Leave\\ViewLeaveDetails.cshtml",
-              "RelativeToolTip": "HRMS_Frontend\\Views\\Leave\\ViewLeaveDetails.cshtml",
-              "ViewState": "AgIAAJ8AAAAAAAAAAAAAAK4AAACpAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-06T09:27:24.702Z",
+              "Title": "Menus.js",
+              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\Menus.js",
+              "RelativeDocumentMoniker": "HRMS_Frontend\\assets\\customJS\\Menus.js",
+              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\Menus.js",
+              "RelativeToolTip": "HRMS_Frontend\\assets\\customJS\\Menus.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-07T07:21:08.678Z",
               "EditorCaption": ""
             }
           ]

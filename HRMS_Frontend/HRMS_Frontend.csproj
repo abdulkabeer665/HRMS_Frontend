@@ -133,6 +133,7 @@
     <Content Include="assets\css\dashboard.css" />
     <Content Include="assets\css\demo.css" />
     <Content Include="assets\css\slider.css" />
+    <Content Include="assets\customJS\menuOptions.js" />
     <Content Include="assets\customJS\viewLeaveDetails.js" />
     <Content Include="assets\customJS\applicationUsers.js" />
     <Content Include="assets\customJS\pendingLeaves.js" />

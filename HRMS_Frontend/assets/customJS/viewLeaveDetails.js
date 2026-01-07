@@ -23,7 +23,7 @@ $(document).ready(function () {
         leaveType: leaveTypeReq,
         refNo: refNoReq
     };
-    loadGridAjax(leaveInfoReq);
+    loadPageData(leaveInfoReq);
     getEmployeeInfo();
     roleGUID = localStorage.getItem('RoleID');
     menuID = localStorage.getItem('menuID');
@@ -32,14 +32,14 @@ $(document).ready(function () {
 
 //#endregion
 
-//Data populate in Table
+//Data populated on Page
 //#region
 
-function loadGridAjax(obj) {
-    customAjax($('#backendAPI_URL').val() + "api/Leaves/GetLeaveInfoAgainstRefNo", "POST", obj, FillGridHandler, errorHandler);
+function loadPageData(obj) {
+    customAjax($('#backendAPI_URL').val() + "api/Leaves/GetLeaveInfoAgainstRefNo", "POST", obj, FillPageHandler, errorHandler);
 };
 
-function FillGridHandler(response) {
+function FillPageHandler(response) {
     leaveType = response[0]["leaveType"];
     if (response[0]["leaveType"] == "Sick Leave") {
         $("#attachmentDiv").removeClass("d-none");
@@ -51,7 +51,7 @@ function FillGridHandler(response) {
             $("#fileNameDisplay").text(response[0]["fileName"] ? newFileName : "");
         };
     };
-    
+
     $("#refNo").text(response[0]["refNo"]);
     $("#fromDate").text(response[0]["leaveFromDate"]);
     $("#toDate").text(response[0]["leaveToDate"]);
@@ -60,6 +60,20 @@ function FillGridHandler(response) {
     $("#pendingFrom").text(response[0]["pendingFrom"]);
     $("#reptMgrText").text(response[0]["reportingManager"]);
     $("#leaveID").val(response[0]["leaveID"]);
+
+    var leaveType = 1;  //Casual Leave
+    if (response[0]["leaveType"] == "Sick Leave") {
+        leaveType = 2;
+    }
+    const obj = {
+        leaveType: leaveType,
+        empID: localStorage.getItem("requestorEmpID")
+    }
+
+    customAjax($('#backendAPI_URL').val() + "api/Leaves/GetLeaveAvailedAgainstLeaveType", "POST", obj, FillGridHandler, errorHandler);
+
+    
+    
     if (response[0]["managerApproved"] != null) {
         $("#managerRemarks").prop('disabled', true);
         $("#managerRemarks").val(response[0]["managerRemarks"]);
@@ -91,6 +105,44 @@ function FillGridHandler(response) {
         $("#hrName").text(response[0]["hrName"]);
         $("#hrRemarks").val(response[0]["hrRemarks"]);
     }
+};
+
+//#endregion
+
+//Fill Grid of Leave History
+//#region
+
+function FillGridHandler(response) {
+
+    Bindbody(response, 'tblLeaveHistory')
+};
+
+function Bindbody(json, tablename) {
+    var tr;
+    $("#" + tablename).DataTable().destroy();
+    $("#" + tablename + ' tbody').empty();
+    for (var i = 0; i < json.length; i++) {        
+        tr = $('<tr/>');
+        tr.append("<td>" + json[i].refNo + "</td>");
+        tr.append("<td>" + json[i].requestDate + "</td>");
+        tr.append("<td>" + json[i].leaveFromDate + "</td>");
+        tr.append("<td>" + json[i].leaveToDate + "</td>");
+        tr.append("<td>" + json[i].reason + "</td>");
+        tr.append("<td>" + json[i].leaveStatus + "</td>");
+        if ($("#refNo").text() == json[i].refNo) {
+            tr.append("<td>" + json[i].pendingFrom + " - <span style= 'color: green;'> Current Leave</span></td>");
+        }
+        else {
+            tr.append("<td>" + json[i].pendingFrom + "</td>");
+        }
+        
+        $("#" + tablename + ' tbody').append(tr);
+    };
+    $("#" + tablename).DataTable(
+    {
+        "dom": '<"row justify-content-between top-information"lf>rt<"row justify-content-between bottom-information"ip><"clear">',
+        "order": [[2, "desc"]]    // or "desc"
+    });
 };
 
 //#endregion
@@ -191,6 +243,7 @@ $('#btnManagerApproved').click(function () {
     else {
         const formData = new FormData();
         formData.append("LeaveID", $("#leaveID").val());
+        formData.append("RefNo", $("#refNo").text());
         formData.append("ManagerApproved", "Approved");
         formData.append("ManagerApprovedDate", managerApprovedDate);
         formData.append("ManagerRemarks", $("#managerRemarks").val());
@@ -225,6 +278,7 @@ $('#btnManagerRejected').click(function () {
     else {
         const formData = new FormData();
         formData.append("LeaveID", $("#leaveID").val());
+        formData.append("RefNo", $("#refNo").text());
         formData.append("ManagerApproved", "Rejected");
         formData.append("ManagerApprovedDate", managerApprovedDate);
         formData.append("ManagerRemarks", $("#managerRemarks").val());
@@ -260,6 +314,7 @@ $('#btnHRApproved').click(function () {
     else {
         const formData = new FormData();
         formData.append("LeaveID", $("#leaveID").val());
+        formData.append("RefNo", $("#refNo").text());
         formData.append("HrApproved", "Approved");
         formData.append("HrApprovedDate", hrApprovedDate);
         formData.append("HrRemarks", $("#hrRemarks").val());
@@ -294,6 +349,7 @@ $('#btnHRRejected').click(function () {
     else {
         const formData = new FormData();
         formData.append("LeaveID", $("#leaveID").val());
+        formData.append("RefNo", $("#refNo").text());
         formData.append("HrApproved", "Rejected");
         formData.append("HrApprovedDate", hrApprovedDate);
         formData.append("HrRemarks", $("#hrRemarks").val());
@@ -310,10 +366,11 @@ $('#btnHRRejected').click(function () {
 
 function SaveHandler(response) {
 
-    var str = response.message;
-    if (str.includes("Already")) {
+    var str = response.status;
+    if (str.includes("401")) {
         swal({
-            title: response.message + "...",
+            title: "Leave Application Error",
+            text: response.message + "...",
             icon: "warning",
             button: "OK",
         }).then((exist) => {
@@ -324,7 +381,8 @@ function SaveHandler(response) {
     }
     else {
         swal({
-            title: response.message + "...",
+            title: "Leave Application Success",
+            text: response.message + "...",
             icon: "success",
             button: "OK",
         }).then((Save) => {

@@ -3,9 +3,6 @@
 
 var jwtToken = localStorage.getItem("jwtToken");
 var roleID = localStorage.getItem("roleID");
-var userName = localStorage.getItem("userName");
-var role = localStorage.getItem("role");
-var designation = localStorage.getItem("designation");
 
 //#endregion
 
@@ -25,82 +22,44 @@ $(document).ready(function () {
         roleID : roleID
     };
 
-    //customAjax($("#backendAPI_URL").val() + "api/Menus/GetMenusAgainstRoleID", "POST", obj, successHandler, errorHandler);
+    customAjax($("#backendAPI_URL").val() + "api/Menu/GetAllMenus", "POST", obj, menuHandler, errorHandler);
 
-    function successHandler(response) {
-        
-        var menuData = '';
-        var addedMainMenus = {};  // Object to track added main menus
-
-        // Get the current page URL (path)
+    function menuHandler(response) {
         var currentPath = window.location.pathname;
 
-        // Loop through the response array to create main menu items
-        for (var i = 0; i < response.length; i++) {
-            var mainMenu = response[i];
-
-            // If the main menu has already been added, skip it
-            if (addedMainMenus[mainMenu.masterMenuID]) {
-                continue;
+        for (var i = 0; i < response.parentMenu.length; i++) {
+            var isParentActive = false;
+            var menuHTML = '';
+            menuHTML += '<li class="menu-item">';
+            menuHTML += '<a href="javascript:void(0);" class="menu-link menu-toggle">';
+            var iconSize = "";
+            if (response.parentMenu[i].icon == "fa fa-calendar-check") {
+                iconSize = "style='font-size: 20px;'";
             }
-
-            // Mark this main menu as added (first time it is processed)
-            addedMainMenus[mainMenu.masterMenuID] = true;
-
-            // Find the submenus for this main menu by checking if their parentID matches the masterMenuID
-            var submenus = [];
-            for (var j = 0; j < response.length; j++) {
-                if (response[j]["parentID"] === mainMenu["masterMenuID"]) {
-                    submenus.push(response[j]);
-                }
-            }
-
-            // Check if any submenu is active, by checking if its menuURL matches the current page
-            var isMainMenuActive = currentPath.indexOf(mainMenu.menuURL) !== -1;
-            var isAnySubmenuActive = false;
-
-            // Loop through submenus and check if any are active
-            for (var k = 0; k < submenus.length; k++) {
-                var submenu = submenus[k];
-                if (currentPath.indexOf(submenu.menuURL) !== -1) {
-                    isAnySubmenuActive = true;
-                    break; // No need to check further, if we found an active submenu
-                }
-            }
-
-            // If the main menu is active or any submenu is active, we mark it as open and active
-            var isMenuOpenAndActive = isMainMenuActive || isAnySubmenuActive;
-
-            // Create the main menu item
-            menuData += '<li class="menu-item ' + (isMenuOpenAndActive ? 'active open' : '') + '">';
-            menuData += '<a href="javascript:void(0);" class="menu-link menu-toggle">';
-            menuData += '<i class="menu-icon tf-icons bx ' + mainMenu["icon"] + '"></i>';
-            menuData += '<div class="text-truncate" data-i18n="' + mainMenu["masterMenu"] + '">' + mainMenu["masterMenu"] + '</div>';
-            menuData += '</a>';
-
-            // If submenus are found, create the submenu list
-            if (submenus.length > 0) {
-                menuData += '<ul class="menu-sub ' + (isMenuOpenAndActive ? 'show' : '') + '">';
-
-                // Loop through submenus and create their list items
-                for (var k = 0; k < submenus.length; k++) {
-                    var submenu = submenus[k];
-                    var isSubmenuActive = currentPath.indexOf(submenu.menuURL) !== -1;
-                    menuData += '<li class="menu-item ' + (isSubmenuActive ? 'active' : '') + '">';
-                    menuData += '<a href="' + submenu.menuURL + '" class="menu-link">';
-                    menuData += '<div class="text-truncate" data-i18n="Analytics">' + submenu["menuName"] + '</div>';
-                    menuData += '</a>';
-                    menuData += '</li>';
-                }
-
-                menuData += '</ul>';
-            }
-
-            menuData += '</li>';
-        }
-
-        // Set the HTML content of the side menu
-        $("#sideMenu").html(menuData);
+            menuHTML += '<i ' + iconSize + ' class="menu-icon tf-icons ' + response.parentMenu[i].icon + '"></i>';
+            menuHTML += '<div>' + response.parentMenu[i].parentMenuName + '</div>';
+            menuHTML += '</a>';
+            menuHTML += '<ul class="menu-sub">';
+            for (var j = 0; j < response.childMenu.length; j++) {
+                if (response.parentMenu[i].parentMenuID === response.childMenu[j].parentMenuID) {
+                    var isActive = currentPath.indexOf(response.childMenu[j].linkPage.replace("..", "")) !== -1;
+                    if (isActive) {
+                        isParentActive = true;
+                    };
+                    menuHTML += '<li class="menu-item ' + (isActive ? 'active' : '') + '" onclick="storeMenuID(' + response.childMenu[j].menuID + ')">';
+                    menuHTML += '<a href="' + response.childMenu[j].linkPage + '" class="menu-link">';
+                    menuHTML += '<div>' + response.childMenu[j].menuName + '</div>';
+                    menuHTML += '</a>';
+                    menuHTML += '</li>';
+                };
+            };
+            menuHTML += '</ul>';
+            menuHTML += '</li>';
+            $('#sidebarMenu').append(menuHTML);
+            if (isParentActive) {
+                $('#sidebarMenu > li:last').addClass('active open');
+            };
+        };
     };
     
     function errorHandler(xhr, status, error) {
@@ -115,5 +74,14 @@ $(document).ready(function () {
     //#endregion
 
 });
+
+//#endregion
+
+//Saving MenuID for rights
+//#region
+
+function storeMenuID(value) {
+    localStorage.setItem('menuID', value);
+};
 
 //#endregion
