@@ -1,0 +1,108 @@
+﻿
+@{
+    ViewBag.Title = "Role Right Permission";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-wide customizer-hide" dir="ltr" data-theme="theme-default" data-assets-path="../assets/" data-template="vertical-menu-template-free" data-style="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.3/dist/sweetalert2.min.css" rel="stylesheet" />
+    <style>
+        .select2-container--open .select2-dropdown {
+            z-index: 9999 !important;
+        }
+
+        .select2-container--open .select2-search--dropdown .select2-search__field {
+            position: relative;
+            z-index: 10000;
+        }
+
+        .select2-selection--single {
+            height: 37px !important;
+        }
+
+        .select2-selection__arrow {
+            height: 35px !important;
+        }
+
+        .select2-selection__rendered {
+            margin-top: 4px !important;
+        }
+
+        .modal-lg {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+
+    <script type="text/javascript" src=" https://cdn.datatables.net/1.10.13/js/jquery.dataTables.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.13/css/jquery.dataTables.min.css">
+
+    <link href="https://cdn.materialdesignicons.com/4.4.95/css/materialdesignicons.min.css" rel="stylesheet" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="../assets/css/demo.css" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <!-- Page CSS -->
+    <!-- Page -->
+    <link rel="stylesheet" href="../assets/vendor/css/pages/page-auth.css" />
+    <link rel="stylesheet" href="../assets/css/slider.css" />
+
+    <!-- Helpers -->
+    <script src="../assets/vendor/js/helpers.js"></script>
+
+    <script src="../assets/js/config.js"></script>
+</head>
+
+<body>
+    <input id="backendAPI_URL" type="hidden" value="@System.Configuration.ConfigurationManager.AppSettings["Backend_API_URL"]" />
+    <input id="frontendAPI_URL" type="hidden" value="@System.Configuration.ConfigurationManager.AppSettings["Frontend_API_URL"]" />
+
+    <div class="main main-app p-3 p-lg-4">
+        <div class="row">
+            <div class="col-sm-11">
+                <div style="display: flex; align-items: center;">
+                    <h4 style="margin: 0;">Role:</h4>
+                    <h5 style="margin: 0; padding-left: 5px; margin-top: 2px; font-size: 22px; font-weight: 600;" id="roleName"></h5>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <div style="display: flex; align-items: center;">
+                    <button class="form-control btn btn-primary" id="btnSubmit">Submit</button>
+                </div>
+            </div>
+        </div>
+        @*<div class="row">
+                <div class="col-sm-12">
+                    <input type="checkbox" /> Select All:
+                </div>
+            </div>*@
+
+        <div style="margin-top:10px" id="rightsDIV"></div>
+    </div>
+    <script type="text/javascript" src="../assets/customJS/roles.js"></script>
+    <script type="text/javascript" src="../assets/customJS/roleRightPermission.js"></script>
+    <script type="text/javascript" src="../assets/customJS/MenuOptions.js"></script>
+    <script type="text/javascript" src="../assets/customJS/customAjax.js"></script>
+    <script type="text/javascript" src="../assets/js/sweetalert.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    @*<script src="../Assets/assets/js/bootstrap-datepicker.min.js"></script>*@
+    @*<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>*@
+    @*<link rel="stylesheet" href="../Assets/assets/css/bootstrap-datepicker.min.css">*@
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">*@
+    @*<script src="../Assets/assets/js/bootstrap.min.js"></script>*@
+    @*<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>*@
+</body>

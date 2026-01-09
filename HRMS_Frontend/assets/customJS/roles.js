@@ -4,7 +4,6 @@
 var jwtToken = localStorage.getItem("jwtToken");
 var roleID = localStorage.getItem("roleID");
 var userName = localStorage.getItem("userName");
-var role = localStorage.getItem("role");
 
 //#endregion
 
@@ -14,8 +13,6 @@ var role = localStorage.getItem("role");
 $(document).ready(function () {
 
     loadGridAjax();
-    roleGUID = localStorage.getItem('RoleID');
-    menuID = localStorage.getItem('menuID');
 
 });
 
@@ -24,12 +21,42 @@ $(document).ready(function () {
 //Modal Close functions
 //#region
 
-$('#cls').click(function () {
-    $('#modal-lg').modal('hide');
+$('#roleModalCls').click(function () {
+    //$('#roleModal').modal('hide');
+    $('#roleFormContainer')
+        .removeClass('fade-slide-in')
+        .addClass('fade-slide-out');
+
+    setTimeout(function () {
+        $('#roleFormContainer')
+            .addClass('d-none')
+            .removeClass('fade-slide-out');
+
+        // show table again
+        $('#roleTableContainer')
+            .show()
+            .removeClass('fade-slide-out')
+            .addClass('fade-slide-in');
+    }, 400);
 });
 
-$('#btnclose').click(function () {
-    $('#modal-lg').modal('hide');
+$('#btnRoleClose').click(function () {
+    //$('#roleModal').modal('hide');
+    $('#roleFormContainer')
+        .removeClass('fade-slide-in')
+        .addClass('fade-slide-out');
+
+    setTimeout(function () {
+        $('#roleFormContainer')
+            .addClass('d-none')
+            .removeClass('fade-slide-out');
+
+        // show table again
+        $('#roleTableContainer')
+            .show()
+            .removeClass('fade-slide-out')
+            .addClass('fade-slide-in');
+    }, 400);
 });
 
 //#endregion
@@ -38,62 +65,43 @@ $('#btnclose').click(function () {
 //#region
 
 function loadGridAjax() {
-    customAjax($('#backendAPI_URL').val() + "api/Roles/GetRolesforDD", "GET", null, FillGridHandler, errorHandler);
+    customAjax($('#backendAPI_URL').val() + "api/Roles/GetAllRoles", "GET", null, FillGridHandler, errorHandler);
 };
 
 function FillGridHandler(response) {
-
-    var btnedit_ = 0;
-    var btndel_ = 0;
-    var btnadd_ = "btnadd";
-
-    //getMenuOptions(roleGUID, menuID, yourToken, function (rights) {
-
-    //    // Bind the body after getMenuOptions completes successfully
-    //    Bindbody(response, 'tblInventory', rights["Edit"], rights["Delete"], rights["Post"]);
-
-    //    // Handle btnadd_ based on hasRight and btnadd_ status
-    //    if (btnadd_ == "btnadd" && rights["Add"] == 1) {
-
-    //        //$('#' + btnadd_).prop('disabled', false);
-    //        $('#' + btnadd_).css('display', 'block');
-    //    }
-    //});
-
-    //<i class="fas fa-shield-alt"></i>
-
     Bindbody(response, 'tblRoles', 1, 1)
 };
 
-function Bindbody(json, tablename, edit_rights, delete_rights//, role_rights_rights
-) {
+function Bindbody(json, tablename, edit_rights, delete_rights) {
+
     var tr;
-    var Edit_R = "";
-    var Delete_R = "";
-    var Role_Rights_R = "";
+
     $("#" + tablename).DataTable().destroy();
     $("#" + tablename + ' tbody').empty();
     for (var i = 0; i < json.length; i++) {
-        if (edit_rights == 1) {
+        var Edit_R = "";
+        var Delete_R = "";
+        var View_R = "";
+        if (edit_rights == 1 ) {
             Edit_R = "<button class='btn btn-primary' style='width: 35px;'> <i style='font-size: 17px;' class=\"fa fa-edit \" title=\"Edit\" onclick=Edit('" + i + "')></i></button>";
         }
         if (delete_rights == 1) {
-            Delete_R = "<button class='btn btn-danger' style='width: 35px;'> <i style='font-size: 17px;' class=\"fa fa-trash\" title=\"Delete\" onclick=Delete('" + json[i].id + "')></i> </button>";
+            Delete_R = "<button class='btn btn-danger' style='width: 35px;'> <i style='font-size: 17px;' class=\"fa fa-trash\" title=\"Delete\" onclick=Delete('" + json[i].roleID + "')></i> </button>";
         }
-        //if (post_rights == 1) {
-        Role_Rights_R = "<button class='btn btn-secondary' style='width: 35px;'> <i style='font-size: 17px;' class=\"fa fa-shield\" title=\"Role Right Permissions\" onclick=Route('" + json[i].id + "')></i> </button>";
-        //}
-        //else {
-        //    Post_R = "<button disabled class='btn btn-success'> <i  class=\"fa fa-paper-plane\"  title=\"Post\"   onclick=Post('" + json[i].guid + "')></i> </button>";
+        //if (delete_rights == 1 && (json[i]["pendingFrom"] != "Manager")) {
+            Role_Rights_R = "<button class='btn btn-secondary' style='width: 35px;'> <i style='font-size: 17px;' class=\"fa fa-shield\" title=\"Role Right Permissions\" onclick=Route('" + json[i].roleID + "')></i> </button>";
         //}
         tr = $('<tr/>');
-        tr.append("<td>" + json[i].id + "</td>");
-        tr.append("<td>" + json[i].value + "</td>");
-        tr.append("<td style='padding-top: 5px !important'>" + Edit_R + " " + Delete_R + " " + Role_Rights_R +
-            "</td>");
+        tr.append("<td style='display: none;'>" + json[i].roleID + "</td>");
+        tr.append("<td>" + json[i].description + "</td>");
+        tr.append("<td style='padding-top: 5px !important; text-align: center'>" + Edit_R + " " + Delete_R + " " + Role_Rights_R + "</td>");
         $("#" + tablename + ' tbody').append(tr);
     };
-    $("#" + tablename).DataTable({"dom": '<"row justify-content-between top-information"lf>rt<"row justify-content-between bottom-information"ip><"clear">'});
+    $("#" + tablename).DataTable(
+    {
+        "dom": '<"row justify-content-between top-information"lf>rt<"row justify-content-between bottom-information"ip><"clear">',
+        "order": [[1, "asc"]]    // or "desc"
+    });
 };
 
 //#endregion
@@ -103,7 +111,7 @@ function Bindbody(json, tablename, edit_rights, delete_rights//, role_rights_rig
 
 function Route(roleID) {
     localStorage.setItem("permissionRoleID", roleID);
-    window.location.href = $("#frontendAPI_URL").val() + "Security/RoleRightPermission";
+    window.location.href = $("#frontendAPI_URL").val() + "Roles/RoleRightPermission";
 };
 
 //#endregion
@@ -111,11 +119,29 @@ function Route(roleID) {
 //Add button function
 //#region
 
-$('#btnadd').click(function () {
-    $('#hdnRoleID').val('');
-    $('#roleDesc').val('');
-    $('#modalName').text("Add");
-    $('#modal-lg').modal('show');
+$('#btnRoleAdd').click(function () {
+
+    $('#roleTableContainer')
+        .addClass('fade-slide-out');
+
+    setTimeout(function () {
+        $('#roleTableContainer').hide();
+
+        // reset form
+        $('#hdnRoleID').val('');
+        $('#roleDesc').val('');
+        $('#roleModalName').text("Add");
+
+        // show form
+        $('#roleFormContainer')
+            .removeClass('d-none')
+            .addClass('fade-slide-in');
+    }, 400);
+
+    //$('#hdnRoleID').val('');
+    //$('#roleDesc').val('');
+    //$('#roleModalName').text("Add");
+    
 });
 
 //#endregion
@@ -123,57 +149,25 @@ $('#btnadd').click(function () {
 //Save or Update button function
 //#region
 
-$('#btnsave').click(function () {
-
-    if ($('#txtloginName').val() == '') {
-        alert("Login Name is required.")
-        return;
-    }
-    else if ($('#txtuserName').val() == '') {
-        alert("User Name is required.")
-        return;
-    }
-    else if ($('#rolesDD').val() == 0) {
-        alert("Role must be selected.")
-        return;
-    }
-    else if ($("#password").val() == "") {
-        alert("Password is required.")
-        return;
-    }
-    else if ($("#confirmPass").val() == "") {
-        alert("Confirm Password is required.");
-        return;
-    }
-    else if ($("#password").val() != $("#confirmPass").val()) {
-        alert("Password & Confirm Password not matched.")
-        return;
-    }
-    else if (userAccessValue == 0) {
-        alert("User access control is required.")
+$('#btnRoleSave').click(function () {
+    if ($("#roleDesc").val().trim() == "") {
+        alert("Description is required.");
         return;
     }
     else {
 
-        var flag = $('#btnsave').attr('title');
-        const objUser = {
-            loginName: $('#txtloginName').val(),
-            userName: $('#txtuserName').val(),
-            password: $("#password").val(),
-            roleID: $("#rolesDD").val(),
-            isDeleted: isDeletedValue,
-            userAccess: userAccessValue
-        }
+        var flag = $('#btnRoleSave').attr('title');
+        const obj = {
+            description: $('#roleDesc').val(),
+        };
         if (flag == "Save") {
-            objUser.add = 1;
-            customAjax($('#backendAPI_URL').val() + "api/Users/InsertAppUser", "POST", objUser, SaveHandler, errorHandler);
-
+            customAjax($('#backendAPI_URL').val() + "api/Roles/InsertRole", "POST", obj, SaveHandler, errorHandler);
         }
         else {
-            objUser.update = 1;
-            customAjax($('#backendAPI_URL').val() + "api/Users/UpdateAppUser", "POST", objUser, SaveHandler, errorHandler);
-        }
-    }
+            obj.roleID = $('#hdnRoleID').val();
+            customAjax($('#backendAPI_URL').val() + "api/Roles/UpdateRoleInfo", "POST", obj, SaveHandler, errorHandler);
+        };
+    };
 });
 
 //#endregion
@@ -186,27 +180,29 @@ function SaveHandler(response) {
     var str = response.message;
     if (str.includes("Already")) {
         swal({
-            title: response.message + "...",
+            title: "Role Details Error",
+            text: response.message,
             icon: "warning",
             button: "OK",
         }).then((exist) => {
             if (exist) {
                 //loadGridAjax();
             }
-        })
+        });
     }
     else {
         swal({
-            title: response.message + "...",
+            title: "Role Details Success",
+            text: response.message,
             icon: "success",
             button: "OK",
         }).then((Save) => {
             if (Save) {
-                $('#modal-lg').modal('hide');
+                $('#roleModal').modal('hide');
                 loadGridAjax();
             }
-        })
-    }
+        });
+    };
 };
 
 function errorHandler(xhr, status, error) {
@@ -214,15 +210,7 @@ function errorHandler(xhr, status, error) {
 
     if (xhr.status == 409) {
         alert(xhr.responseJSON.message);
-    }
-    //$('#loginLoader').hide();
-    //$('#btnLoginText').text('Login');
-    //$("#btnLogin").prop('disabled', false);
-    //if (xhr.status === 401) {
-    //    alert("Invalid username or password.");
-    //} else {
-    //    alert("Login failed: " + (xhr.responseJSON?.message || error));
-    //}
+    };
 }
 
 //#endregion
@@ -231,14 +219,13 @@ function errorHandler(xhr, status, error) {
 //#region
 
 function Edit(dataTableIndex) {
-    
     var table = $('#tblRoles').DataTable();
     var data = table.row(dataTableIndex).data();
     $('#hdnRoleID').val(data[0]);
     $('#roleDesc').val(data[1]);
-    $('#modal-lg').modal('show');
-    $('#btnsave').prop('title', 'Update');
-    $('#modalName').text("Update");
+    $('#roleModal').modal('show');
+    $('#btnRoleSave').prop('title', 'Update');
+    $('#roleModalName').text("Update");
 };
 
 //#endregion
@@ -247,7 +234,6 @@ function Edit(dataTableIndex) {
 //#region
 
 function Delete(res) {
-
     swal({
         title: "Are you sure?",
         text: "You won't retrieve this record again!",
@@ -259,16 +245,14 @@ function Delete(res) {
         dangerMode: true,
     }).then(function (isConfirm) {
         if (isConfirm) {
-            const objUser = {
-                loginName: res
+            const obj = {
+                roleID: res
             };
-
-            customAjax($('#backendAPI_URL').val() + "api/Users/DeleteAppUser", "POST", objUser, SaveHandler, errorHandler);
-
+            customAjax($('#backendAPI_URL').val() + "api/Roles/DeleteRole", "POST", obj, SaveHandler, errorHandler);
         }
         else {
             swal("Cancelled", "Your record is safe!", "error");
-        }
+        };
     });
 };
 

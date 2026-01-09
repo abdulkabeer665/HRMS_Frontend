@@ -195,11 +195,11 @@
                     <div class="col-sm-6 position-relative">
                         <label for="sickFile">Attachment:</label>
                         <input type="file" id="sickFile" class="form-control" style="max-width: 100%;" />
-                        
+
                         <div style="display:flex; justify-content:flex-end; align-items:center; margin-top:5px;">
                             <span id="fileNameDisplay" title="Click to download file" style="cursor:pointer; color:blue; text-decoration:underline;"></span>
 
-                            <span id="deleteFileIcon" title="Delete file" style="margin-left:8px; cursor:pointer; color:red; display: none;" > 
+                            <span id="deleteFileIcon" title="Delete file" style="margin-left:8px; cursor:pointer; color:red; display: none;">
                                 <i class="fa fa-trash"></i>
                             </span>
                         </div>
@@ -222,39 +222,134 @@
 }
 
 @{
-    #region Insurer Modal
+    #region Role Modal
 }
-<div class="modal fade" id="insurerModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLarge" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+<div class="modal fade" id="roleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLarge" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
         <div class="modal-content">
+
             <div class="modal-header header">
-                <h4 class="modal-title" id="exampleModalLarge2"><span id="insurerModalName"></span> Insurer</h4>
-                <button type="button" id="insurerModalCls" title="Close" class="close" data-dismiss="modal" aria-label="Close" style="border-radius: 15px; background-color: white;">
+                <h4 class="modal-title" id="exampleModalLarge2">
+                    <span id="roleModalName"></span> Role
+                </h4>
+                <button type="button" id="roleModalCls" class="close" data-dismiss="modal" aria-label="Close" style="background: white; border: none; font-size: 25px;">
                     <span aria-hidden="true">&times;</span>
                 </button>
-
             </div>
-            <hr />
-            <div class="modal-body" style="margin-top:-30px;">
 
+            <hr />
+
+            <div class="modal-body" style="margin-top:-30px;">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label>Insurer:<span style="color: red;"> *</span></label>
-                        <input class="form-control" placeholder="Insert Insurer Name" maxlength="100" id="txtInsurer" style="max-width: 100%;" />
+                        <label for="roleDesc">Description:</label>
+                        <input class="form-control" id="roleDesc" />
                     </div>
                 </div>
-
-            </div>
-            <hr />
-            <div class="modal-footer">
-                <button type="button" id="btnInsurerClose" class="btn btn-danger btn-pill" data-dismiss="modal" style="margin-right: 10px;">Close</button>
-                <button type="button" id="btnInsurerSave" title="Save" class="btn btn-primary btn-pill">Save</button>
+                <hr />
+                <div class="modal-footer">
+                    <button type="button" id="btnRoleClose" class="btn btn-danger btn-pill" data-dismiss="modal" style="margin-right: 10px;">Close</button>
+                    <button type="button" id="btnRoleSave" title="Save" class="btn btn-primary btn-pill">Save</button>
+                </div>
             </div>
         </div>
     </div>
 </div>
 @{
-    #endregion Insurer Modal
+    #endregion Role Modal
+}
+
+@{
+    #region Employee Modal
+}
+
+<div class="modal fade" id="employeeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLarge" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+        <div class="modal-content">
+
+            <div class="modal-header header">
+                <h4 class="modal-title" id="exampleModalLarge2">
+                    <span id="employeeModalName"></span> Employee
+                </h4>
+                <button type="button" id="employeeModalCls" class="close" data-dismiss="modal" aria-label="Close" style="background: white; border: none; font-size: 25px;">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <hr />
+
+            <div class="modal-body" style="margin-top:-30px;">
+                <div class="d-flex" style="height: 300px;">
+
+                    <!-- Left side: 70% Fields -->
+                    <div style="flex: 7; padding-right: 15px; overflow-y:auto;">
+                        <div class="row mb-3">
+                            <div class="col-sm-6">
+                                <label for="empID">Employee ID:</label>
+                                <input class="form-control" id="empID" style="max-width: 100%" placeholder="Insert Employee ID"/>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="loginName">Login Name:</label>
+                                <input class="form-control" id="loginName" style="max-width: 100%" placeholder="Insert Login Name"/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-sm-6">
+                                <label for="empName">Employee Name:</label>
+                                <input class="form-control" id="empName" style="max-width: 100%" placeholder="Insert Employee Name"/>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="roleDD">Role:</label>
+                                <select class="form-control" id="roleDD"></select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-6">
+                                <label for="designationDD">Designation:</label>
+                                <select class="form-control" id="designationDD"></select>
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="deptDD">Department:</label>
+                                <select class="form-control" id="deptDD"></select>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-sm-6">
+                                <label for="rptMgrDD">Reporting Manager:</label>
+                                <select class="form-control" id="rptMgrDD"></select>
+                            </div>
+                        </div>
+                        <!-- Add more rows/fields as needed -->
+                    </div>
+
+                    <!-- Right side: 30% Image -->
+                    @*<div style="flex: 3; display:flex; align-items:center; justify-content:center; border-left: 1px solid #ddd;">
+            <img src="~/assets/img/avatars/5.png" alt="Role Image" style="max-width:100%; max-height:100%; border-radius:10px;" />
+        </div>*@
+                    <div style="flex: 3; display:flex; align-items:center; justify-content:center; border-left: 1px solid #ddd; position:relative;">
+                        <img id="employeeImage" alt="Employee Image" class="employee-img" />
+                        <div class="image-overlay">
+                            <i class="fa fa-pencil"></i>
+                        </div>
+                        <input type="file" id="employeeImageInput" accept="image/*" style="display:none;" />
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="modal-footer">
+                    <button type="button" id="btnEmployeeClose" class="btn btn-danger btn-pill" data-dismiss="modal" style="margin-right: 10px;">Close</button>
+                    <button type="button" id="btnEmployeeSave" title="Save" class="btn btn-primary btn-pill">Save</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@{
+    #endregion Employee Modal
 }
 
 @{

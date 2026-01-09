@@ -28,11 +28,13 @@ $("#btnLogin").on("click", function loginFn(e) {
     
     if (!email) {
         alert("Please provide email or username.");
+        resetButton(); // ✅ works
         return;
     };
 
     if (!pass) {
         alert("Please provide password.");
+        resetButton(); // ✅ works
         return;
     };
 

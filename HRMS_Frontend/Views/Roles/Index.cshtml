@@ -1,0 +1,119 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!DOCTYPE html>
+<html lang="en" class="light-style layout-wide customizer-hide" dir="ltr" data-theme="theme-default" data-assets-path="../assets/" data-template="vertical-menu-template-free" data-style="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.26.3/dist/sweetalert2.min.css" rel="stylesheet" />
+    <style>
+        .select2-container--open .select2-dropdown {
+            z-index: 9999 !important;
+        }
+
+        .select2-container--open .select2-search--dropdown .select2-search__field {
+            position: relative;
+            z-index: 10000;
+        }
+
+        .select2-selection--single {
+            height: 37px !important;
+        }
+
+        .select2-selection__arrow {
+            height: 35px !important;
+        }
+
+        .select2-selection__rendered {
+            margin-top: 4px !important;
+        }
+
+        .modal-lg {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+
+    <script type="text/javascript" src=" https://cdn.datatables.net/1.10.13/js/jquery.dataTables.min.js" defer></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.13/css/jquery.dataTables.min.css">
+
+    <link href="https://cdn.materialdesignicons.com/4.4.95/css/materialdesignicons.min.css" rel="stylesheet" />
+
+    <!-- Core CSS -->
+    <link rel="stylesheet" href="../assets/vendor/css/core.css" class="template-customizer-core-css" />
+    <link rel="stylesheet" href="../assets/vendor/css/theme-default.css" class="template-customizer-theme-css" />
+    <link rel="stylesheet" href="../assets/css/demo.css" />
+
+    <!-- Vendors CSS -->
+    <link rel="stylesheet" href="../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.css" />
+
+    <!-- Page CSS -->
+    <!-- Page -->
+    <link rel="stylesheet" href="../assets/vendor/css/pages/page-auth.css" />
+    <link rel="stylesheet" href="../assets/css/slider.css" />
+
+    <!-- Helpers -->
+    <script src="../assets/vendor/js/helpers.js"></script>
+
+    <script src="../assets/js/config.js"></script>
+</head>
+
+<body>
+    <input id="backendAPI_URL" type="hidden" value="@System.Configuration.ConfigurationManager.AppSettings["Backend_API_URL"]" />
+    <input id="frontendAPI_URL" type="hidden" value="@System.Configuration.ConfigurationManager.AppSettings["Frontend_API_URL"]" />
+
+    <input id="hdnRoleID" type="hidden" />
+
+    <div class="main main-app p-3 p-lg-4">
+        <div class="row">
+            <div class="loader" style="display: none;"></div>
+            <div class="col-12">
+                <div class="card card-default">
+                    <div class="card-header card-header-border-bottom d-flex justify-content-between">
+                        <h4>Roles</h4>
+                        <button type="submit" id="btnRoleAdd" class="btn btn-primary open-modal" style="margin-right: 5px; float:right; display: none; height: 50px; width: 100px;" 
+                                data-toggle="modal" data-target="#roleModal">
+                            <i class="fa fa-plus" style="margin-right: 5px;"></i> Add
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div style="color:black" class="table-responsive hoverable-data-table">
+                            <table id="tblRoles" class="table table-hover nowrap table-striped table-bordered" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th style="display: none;">Role ID</th>
+                                        <th>Description</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @Html.Partial("_Modals")
+
+    </div>
+
+    <script type="text/javascript" src="../assets/customJS/customAjax.js"></script>
+    @*<script type="text/javascript" src="../assets/customJS/dropdown.js"></script>*@
+    <script type="text/javascript" src="../assets/customJS/roles.js"></script>
+    <script type="text/javascript" src="../assets/customJS/menuOptions.js"></script>
+    <script type="text/javascript" src="../assets/customJS/genericModals.js"></script>
+    <script type="text/javascript" src="../assets/js/sweetalert.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+</body>
+</html>

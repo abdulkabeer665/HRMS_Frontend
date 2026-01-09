@@ -121,9 +121,11 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\AuthenticateController.cs" />
+    <Compile Include="Controllers\EmployeeController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LeaveController.cs" />
     <Compile Include="Controllers\MyTeamController.cs" />
+    <Compile Include="Controllers\RolesController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -142,7 +144,7 @@
     <Content Include="assets\customJS\customAjax.js" />
     <Content Include="assets\customJS\dashboard.js" />
     <Content Include="assets\customJS\designation.js" />
-    <Content Include="assets\customJS\deviceConfig.js" />
+    <Content Include="assets\customJS\employee.js" />
     <Content Include="assets\customJS\dropdown.js" />
     <Content Include="assets\customJS\genericModals.js" />
     <Content Include="assets\customJS\insurer.js" />
@@ -297,6 +299,9 @@
     <Content Include="Views\MyTeam\Index.cshtml" />
     <Content Include="Views\Leave\PendingLeaves.cshtml" />
     <Content Include="Views\Leave\ViewLeaveDetails.cshtml" />
+    <Content Include="Views\Roles\Index.cshtml" />
+    <Content Include="Views\Roles\RoleRightPermission.cshtml" />
+    <Content Include="Views\Employee\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -3,6 +3,8 @@
 
 var jwtToken = localStorage.getItem("jwtToken");
 var roleID = localStorage.getItem("roleID");
+var role = localStorage.getItem("role");
+var designation = localStorage.getItem("designation");
 
 //#endregion
 
@@ -25,8 +27,8 @@ $(document).ready(function () {
     customAjax($("#backendAPI_URL").val() + "api/Menu/GetAllMenus", "POST", obj, menuHandler, errorHandler);
 
     function menuHandler(response) {
-        var currentPath = window.location.pathname;
 
+        var currentPath = window.location.pathname;
         for (var i = 0; i < response.parentMenu.length; i++) {
             var isParentActive = false;
             var menuHTML = '';
@@ -42,8 +44,12 @@ $(document).ready(function () {
             menuHTML += '<ul class="menu-sub">';
             for (var j = 0; j < response.childMenu.length; j++) {
                 if (response.parentMenu[i].parentMenuID === response.childMenu[j].parentMenuID) {
-                    var isActive = currentPath.indexOf(response.childMenu[j].linkPage.replace("..", "")) !== -1;
+                    var isActive = currentPath.indexOf(response.childMenu[j].linkPage.replace("..", "")) !== -1;    //if it is 0 means TRUE and else it is FALSE
                     if (isActive) {
+                        isParentActive = true;
+                    };
+                    if (currentPath == "/Roles/RoleRightPermission" && response.childMenu[j].linkPage.replace("..", "") == "/Roles/Index") {
+                        isActive = true;
                         isParentActive = true;
                     };
                     menuHTML += '<li class="menu-item ' + (isActive ? 'active' : '') + '" onclick="storeMenuID(' + response.childMenu[j].menuID + ')">';
@@ -63,10 +69,10 @@ $(document).ready(function () {
     };
     
     function errorHandler(xhr, status, error) {
-    
         if (xhr.status === 401) {
             alert("Invalid username or password.");
-        } else {
+        }
+        else {
             alert("Login failed: " + (xhr.responseJSON?.message || error));
         }
     };
