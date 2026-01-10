@@ -116,8 +116,11 @@ $(document).ready(function pageLoad() {
         $("#empID").text(response[0]["empID"]);
         $("#empName").text(response[0]["empName"]);
         $("#design").text(response[0]["designation"]);
+        $("#deptName").text(response[0]["department"]);
         $("#reptMgr").text(response[0]["reportingManager"]);
         $("#roleName").text(response[0]["role"]);
+        localStorage.setItem("employeePhoto", $("#backendAPI_URL").val() + response[0].fileName.replaceAll("\\", "/"));
+        $("#dasboardEmployeePhoto").attr('src', localStorage.getItem('employeePhoto'));
     };
 
     function empInfoErrorHandling(response) {

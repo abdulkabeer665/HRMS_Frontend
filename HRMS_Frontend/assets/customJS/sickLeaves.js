@@ -169,7 +169,7 @@ function responseSuccess(res) {
     $("#reportingMangerSick").text(res[0]["reportingManager"]);
     $("#reportingManagerIDSick").val(res[0]["reportingManagerID"]);
     $("#empNameSick").text(res[0]["empName"]);
-    $("#deptSick").text("Finance");
+    $("#deptSick").text(res[0]["department"]);
     $("#designSick").text(res[0]["designation"]);
 };
 

@@ -457,9 +457,10 @@
 
                         <ul class="navbar-nav flex-row align-items-center ms-auto">
                             <!-- Place this tag where you want the button to render. -->
+                            @* https://github.com/themeselection/sneat-html-admin-template-free *@
                             <li class="nav-item lh-1 me-4">
                                 <a class="github-button"
-                                   href="https://github.com/themeselection/sneat-html-admin-template-free"
+                                   href=""
                                    data-icon="octicon-star"
                                    data-size="large"
                                    data-show-count="true"
@@ -472,7 +473,7 @@
                                    href="javascript:void(0);"
                                    data-bs-toggle="dropdown">
                                     <div class="avatar avatar-online">
-                                        <img src="../assets/img/avatars/1.png" class="w-px-40 h-auto rounded-circle" />
+                                        <img id="navbarImg" class="w-px-40 h-auto rounded-circle" />
                                     </div>
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-end">
@@ -481,15 +482,15 @@
                                             <div class="d-flex">
                                                 <div class="flex-shrink-0 me-3">
                                                     <div class="avatar avatar-online">
-                                                        <img src="../assets/img/avatars/1.png" alt class="w-px-40 h-auto rounded-circle" />
+                                                        <img id="navbarDDImg" alt class="w-px-40 h-auto rounded-circle" />
                                                     </div>
                                                 </div>
-                                            <div class="flex-grow-1">
-                                                <h6 class="mb-1" id="userName"></h6>
-                                                <small class="text-muted d-block" id="designation"></small>
-                                                <small class="text-muted d-block" id="role"></small>
+                                                <div class="flex-grow-1">
+                                                    <h6 class="mb-1" id="userName"></h6>
+                                                    <small class="text-muted d-block" id="designation"></small>
+                                                    <small class="text-muted d-block" id="role"></small>
 
-                                            </div>
+                                                </div>
                                             </div>
                                         </a>
                                     </li>
@@ -502,16 +503,16 @@
                                         </a>
                                     </li>
                                     @*<li>
-                                            <a class="dropdown-item" href="#"> <i class="bx bx-cog bx-md me-3"></i><span>Settings</span> </a>
-                                        </li>*@
+                    <a class="dropdown-item" href="#"> <i class="bx bx-cog bx-md me-3"></i><span>Settings</span> </a>
+                </li>*@
                                     @*<li>
-                                            <a class="dropdown-item" href="#">
-                                                <span class="d-flex align-items-center align-middle">
-                                                    <i class="flex-shrink-0 bx bx-credit-card bx-md me-3"></i><span class="flex-grow-1 align-middle">Billing Plan</span>
-                                                    <span class="flex-shrink-0 badge rounded-pill bg-danger">4</span>
-                                                </span>
-                                            </a>
-                                        </li>*@
+                    <a class="dropdown-item" href="#">
+                        <span class="d-flex align-items-center align-middle">
+                            <i class="flex-shrink-0 bx bx-credit-card bx-md me-3"></i><span class="flex-grow-1 align-middle">Billing Plan</span>
+                            <span class="flex-shrink-0 badge rounded-pill bg-danger">4</span>
+                        </span>
+                    </a>
+                </li>*@
                                     <li>
                                         <div class="dropdown-divider my-1"></div>
                                     </li>
@@ -603,15 +604,26 @@
     @RenderSection("scripts", required: false)
 
     <script type="text/javascript">
-        //Logout
+
+        //Image show on Navbar
         //#region
 
+        setTimeout(function () {
+            $("#navbarImg").attr('src', localStorage.getItem('employeePhoto'));
+            $("#navbarDDImg").attr('src', localStorage.getItem('employeePhoto'));
+        }, 500);
+
+        //#endregion
+
+        //Logout
+        //#region
         $("#btnLogOut").click(function logOutFn() {
             localStorage.clear();
             window.location.href = $("#frontendAPI_URL").val() + "Authenticate/Login";
         });
 
         //#endregion
+
     </script>
 </body>
 </html>

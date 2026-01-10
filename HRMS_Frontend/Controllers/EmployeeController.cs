@@ -13,5 +13,13 @@ namespace HRMS_Frontend.Controllers
         {
             return View();
         }
+        public ActionResult ChangePassword()
+        {
+            return View();
+        }
+        public ActionResult UpdateInfo()
+        {
+            return View();
+        }
     }
 }

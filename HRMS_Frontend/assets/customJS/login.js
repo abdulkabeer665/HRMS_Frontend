@@ -54,6 +54,7 @@ $("#btnLogin").on("click", function loginFn(e) {
             localStorage.setItem("roleID", res.roleID);
             localStorage.setItem("role", res.role);
             localStorage.setItem("designation", res.designation);
+            localStorage.setItem("department", res.department);
             window.location.href = $("#frontendAPI_URL").val() + "Home/Index";
         },
         function (xhr) {

@@ -11,8 +11,7 @@
       data-style="light">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
 
     @* DataTable *@
     <script type="text/javascript" src=" https://cdn.datatables.net/1.10.13/js/jquery.dataTables.min.js" defer></script>
@@ -87,7 +86,7 @@
                                             </tr>
                                             <tr>
                                                 <td><strong>Department:</strong></td>
-                                                <td>Finance</td>
+                                                <td id="deptName"></td>
                                             </tr>
                                             <tr>
                                                 <td><strong>Designation:</strong></td>
@@ -111,7 +110,7 @@
 
                                 <!-- Right Column: 30% for Image -->
                                 <div class="col-md-3 text-center">
-                                    <img src="../assets/img/avatars/7.png" alt="Profile Picture" class="img-fluid rounded" style="max-width: 150px;" />
+                                    <img id="dasboardEmployeePhoto" alt="Profile Picture" class="img-fluid rounded" style="max-width: 150px;" />
                                 </div>
                             </div>
                         </div>
@@ -134,9 +133,9 @@
                                     <thead class="table-dark">
                                         <tr>
                                             <th>Leave Type</th>
-                                            <th style="text-align: center">Total</th>
-                                            <th style="text-align: center">Availed</th>
-                                            <th style="text-align: center">Balance</th>
+                                            <th style="text-align: center">Total (In-Days)</th>
+                                            <th style="text-align: center">Availed (In-Days)</th>
+                                            <th style="text-align: center">Balance (In-Days)</th>
                                         </tr>
                                     </thead>
                                     <tbody id="empLeavesBody">
@@ -152,8 +151,6 @@
             <!--/ Expense Overview -->
         </div>
     </div>
-
-    @Html.Partial("_Modals")
 
     <!-- / Content -->
     <!-- Core JS -->

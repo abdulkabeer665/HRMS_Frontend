@@ -164,7 +164,7 @@ function responseSuccess(res) {
     $("#reportingManagerID").val(res[0]["reportingManagerID"]);
     $("#empName").text(res[0]["empName"]);
     $("#roleName").text(res[0]["role"]);
-    $("#dept").text("Finance");
+    $("#dept").text(res[0]["department"]);
     $("#design").text(res[0]["designation"]);
 };
 

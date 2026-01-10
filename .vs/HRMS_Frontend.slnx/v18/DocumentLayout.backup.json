@@ -7,16 +7,24 @@
       "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\assets\\customjs\\employee.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\views\\leave\\viewleavedetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\views\\leave\\viewleavedetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\views\\employee\\updateinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\views\\employee\\updateinfo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\views\\employee\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\views\\employee\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\assets\\customjs\\updateinfo.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\assets\\customjs\\updateinfo.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\assets\\customjs\\dropdown.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\assets\\customjs\\dropdown.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\assets\\customjs\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\assets\\customjs\\dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|f:\\siut\\github\\hrms_frontend\\hrms_frontend\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8031483F-1E7F-44F4-8FE4-CB422AD4BCF4}|HRMS_Frontend\\HRMS_Frontend.csproj|solutionrelative:hrms_frontend\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 689,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Bookmark",
@@ -34,15 +42,41 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ViewLeaveDetails.cshtml",
-              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Leave\\ViewLeaveDetails.cshtml",
-              "RelativeDocumentMoniker": "HRMS_Frontend\\Views\\Leave\\ViewLeaveDetails.cshtml",
-              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Leave\\ViewLeaveDetails.cshtml",
-              "RelativeToolTip": "HRMS_Frontend\\Views\\Leave\\ViewLeaveDetails.cshtml",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "updateInfo.js",
+              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\updateInfo.js",
+              "RelativeDocumentMoniker": "HRMS_Frontend\\assets\\customJS\\updateInfo.js",
+              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\updateInfo.js",
+              "RelativeToolTip": "HRMS_Frontend\\assets\\customJS\\updateInfo.js",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAQwIQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-10T09:16:10.467Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "dashboard.js",
+              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\dashboard.js",
+              "RelativeDocumentMoniker": "HRMS_Frontend\\assets\\customJS\\dashboard.js",
+              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\dashboard.js",
+              "RelativeToolTip": "HRMS_Frontend\\assets\\customJS\\dashboard.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-10T09:14:51.73Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "HRMS_Frontend\\Views\\Home\\Index.cshtml",
+              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "HRMS_Frontend\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAFAAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-09T09:33:35.213Z",
+              "WhenOpened": "2026-01-10T09:12:20.64Z",
               "EditorCaption": ""
             },
             {
@@ -53,35 +87,35 @@
               "RelativeDocumentMoniker": "HRMS_Frontend\\assets\\customJS\\employee.js",
               "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\employee.js",
               "RelativeToolTip": "HRMS_Frontend\\assets\\customJS\\employee.js",
-              "ViewState": "AgIAACUAAAAAAAAAAAAgwDoAAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-01-09T07:15:07.248Z",
+              "WhenOpened": "2026-01-10T09:07:25.338Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "dropdown.js",
-              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\dropdown.js",
-              "RelativeDocumentMoniker": "HRMS_Frontend\\assets\\customJS\\dropdown.js",
-              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\assets\\customJS\\dropdown.js",
-              "RelativeToolTip": "HRMS_Frontend\\assets\\customJS\\dropdown.js",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-01-09T07:12:41.957Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Employee\\Index.cshtml",
-              "RelativeDocumentMoniker": "HRMS_Frontend\\Views\\Employee\\Index.cshtml",
-              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Employee\\Index.cshtml",
-              "RelativeToolTip": "HRMS_Frontend\\Views\\Employee\\Index.cshtml",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAYwF0AAAAvAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "UpdateInfo.cshtml",
+              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Employee\\UpdateInfo.cshtml",
+              "RelativeDocumentMoniker": "HRMS_Frontend\\Views\\Employee\\UpdateInfo.cshtml",
+              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Views\\Employee\\UpdateInfo.cshtml",
+              "RelativeToolTip": "HRMS_Frontend\\Views\\Employee\\UpdateInfo.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAAAIQAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-09T07:34:38.143Z",
+              "WhenOpened": "2026-01-10T09:06:56.917Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "EmployeeController.cs",
+              "DocumentMoniker": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Controllers\\EmployeeController.cs",
+              "RelativeDocumentMoniker": "HRMS_Frontend\\Controllers\\EmployeeController.cs",
+              "ToolTip": "F:\\SIUT\\GitHub\\HRMS_Frontend\\HRMS_Frontend\\Controllers\\EmployeeController.cs",
+              "RelativeToolTip": "HRMS_Frontend\\Controllers\\EmployeeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T09:06:45.508Z",
               "EditorCaption": ""
             }
           ]

@@ -228,7 +228,7 @@ function responseSuccess(res) {
     $("#reportingManger").text(res[0]["reportingManager"]);
     $("#reportingManagerID").val(res[0]["reportingManagerID"]);
     $("#empName").text(res[0]["empName"]);
-    $("#dept").text("Finance");
+    $("#dept").text(res[0]["department"]);
     $("#design").text(res[0]["designation"]);
 };
 
@@ -463,16 +463,5 @@ function formatDate(date) {
     if (day.length < 2) day = '0' + day;
     return [year, month, day].join('-');
 }
-
-//#endregion
-
-//View button function
-//#region
-
-function View(ID, leaveType, requestorEmpID) {
-    localStorage.setItem('requestorEmpID', requestorEmpID);
-    window.location.href =
-        $("#frontendAPI_URL").val() + "Leave/ViewLeaveDetails?id=" + encodeURIComponent(ID) + "&leaveType=" + encodeURIComponent(leaveType);
-};
 
 //#endregion
